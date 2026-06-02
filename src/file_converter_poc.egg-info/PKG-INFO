@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: file-converter-poc
+Version: 0.1.1
+Summary: A file conversion utility (JSON ↔ CSV)
+Author-email: Sylvester Rathnam <sylvesterrathnam@gmail.com>
+License: MIT
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+
+# file-conversion-poc
+File Conversion POC for GITHUB actions

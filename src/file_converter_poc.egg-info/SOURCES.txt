@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+src/file_converter/__init__.py
+src/file_converter/cli.py
+src/file_converter/converter.py
+src/file_converter/utils.py
+src/file_converter/validator.py
+src/file_converter_poc.egg-info/PKG-INFO
+src/file_converter_poc.egg-info/SOURCES.txt
+src/file_converter_poc.egg-info/dependency_links.txt
+src/file_converter_poc.egg-info/entry_points.txt
+src/file_converter_poc.egg-info/top_level.txt
+tests/test_converter.py
+tests/test_utils.py
+tests/test_validator.py

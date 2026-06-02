@@ -1,0 +1,80 @@
+name: File Converter CI
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+    branches:
+      - '**'
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      # ✅ Step 1: Checkout code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ✅ Step 2: Setup Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # ✅ Step 3: Install dependencies
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+#          pip install build
+
+      # ✅ Step 4: Run linting
+      - name: Run flake8 (lint)
+        run: flake8 src tests
+
+      # ✅ Step 5: Check formatting
+      - name: Check formatting (black)
+        run: black --check .
+
+      # ✅ Step 6: Type checking
+      - name: Run mypy
+        run: mypy src
+
+      # ✅ Step 7: Security scan
+      - name: Run bandit
+        run: bandit -r src
+
+      # ✅ Step 8: Run tests
+      - name: Run pytest
+        run: pytest -v
+
+      # Run the tests with coverage
+      - name: Run pytest with coverage
+        run: pytest --cov=src --cov-report=html --cov-report=xml
+
+      # Install build and twine
+      - name: Install build tool
+        run: pip install build twine
+
+      # Step 9: Run Build package
+      - name: Build package
+        run: python -m build
+
+      # Step 10:
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: dist/
+
+      # Step 11:
+      - name: Upload HTML coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-html-report
+          path: htmlcov/
+
+      # Step 12

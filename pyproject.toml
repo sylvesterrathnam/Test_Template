@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "file-converter-poc"
+version = "1.1.2"
+description = "A file conversion utility (JSON ↔ CSV)"
+readme = "README.md"
+authors = [ # You could list any authors
+    { name = "Sylvester Rathnam", email = "sylvesterrathnam@gmail.com" }
+]
+license = { text = "MIT" } # Specifies the software license
+requires-python = ">=3.9"
+
+[project.scripts]
+convert = "file_converter.cli:main"
+
+[tool.setuptools] # package lives inside the source folder
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find] # Automatically find python package inside the src dir
+where = ["src"]
+
+[tool.black]
+line-length = 88

@@ -1,0 +1,56 @@
+name: Build Executable
+
+on:
+  push:
+#    Change has been done because it creates release with the same version
+#    branches:
+#      - '**' # For learning purpose, later change it to main or version tags
+#      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      # ✅ Checkout code
+      - uses: actions/checkout@v4
+
+      # ✅ Setup Python
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # ✅ Install dependencies
+      - run: pip install -r requirements.txt
+      - run: pip install pyinstaller
+
+      # ✅ Install your package
+      - run: pip install -e .
+
+      # ✅ Build executable
+      - name: Build executable
+        run: pyinstaller --onefile -n convert main.py
+
+      # ✅ Upload artifact
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: convert-${{ runner.os }}
+          path: dist/*
+
+      # Create GitHub Release
+#      - name: Create Release
+#        uses: softprops/action-gh-release@v2
+#        with:
+##          tag_name: v1.0.0
+#          tag_name: ${{ github.ref_name }}
+#          files: dist/*
+#        env:
+#          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
